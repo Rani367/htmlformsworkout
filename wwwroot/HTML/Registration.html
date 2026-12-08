@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>SignUp</title>
 
+    <script src="../js/validation.js"></script>
 </head>
 <body>
     <table border="1" style="width:100%" cellpadding="15">
@@ -25,7 +26,7 @@
     </table>
     <br /><br /><br />
 
-    <form id="form1" action="MyTables.html">
+    <form id="form1" action="MyTables.html" onsubmit="return validate()">
         <table border="1" style="width:100%" cellpadding="15">
             <tr>
                 <td style="width:42%; vertical-align:top">
