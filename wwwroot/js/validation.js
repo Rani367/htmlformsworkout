@@ -86,8 +86,11 @@ function validate() {
     var fName = fnameOK();
     var lName = lnameOK();
     var uEmail = emailOK();
+    var uPass = upassOK();
+    var confirmPass = confirmPassOK();
+    var uMobile = mobileOK();
 
-    return fName && lName && uEmail;
+    return fName && lName && uEmail && uPass && confirmPass && uMobile;
 }
 
 function resetError(controlName, errorName) {
@@ -132,6 +135,76 @@ function emailOK() {
     if (uEmail.value.length == 0) {
         uEmail.style.borderColor = "red";
         email_error.innerHTML = "*שדה חובה";
+        return false;
+    }
+    return true;
+}
+
+function upassOK() {
+    var uPass = document.getElementById("uPass");
+    var password_error = document.getElementById("password_error");
+
+    resetError("uPass", "password_error");
+
+    if (uPass.value.length == 0) {
+        uPass.style.borderColor = "red";
+        password_error.innerHTML = "*שדה חובה";
+        return false;
+    }
+
+    if (uPass.value.length < 6) {
+        uPass.style.borderColor = "red";
+        password_error.innerHTML = "*לפחות 6 תווים";
+        return false;
+    }
+
+    for (var i = 0; i < uPass.value.length; i++) {
+        var c = uPass.value[i];
+        if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && !(c >= '0' && c <= '9')) {
+            uPass.style.borderColor = "red";
+            password_error.innerHTML = "*אותיות באנגלית וספרות בלבד";
+            return false;
+        }
+    }
+    return true;
+}
+
+function confirmPassOK() {
+    var uPass = document.getElementById("uPass");
+    var confirmPassword = document.getElementById("confirmPassword");
+    var confirmPassword_error = document.getElementById("confirmPassword_error");
+
+    resetError("confirmPassword", "confirmPassword_error");
+
+    if (confirmPassword.value.length == 0) {
+        confirmPassword.style.borderColor = "red";
+        confirmPassword_error.innerHTML = "*שדה חובה";
+        return false;
+    }
+
+    if (confirmPassword.value != uPass.value) {
+        confirmPassword.style.borderColor = "red";
+        confirmPassword_error.innerHTML = "*הסיסמאות לא תואמות";
+        return false;
+    }
+    return true;
+}
+
+function mobileOK() {
+    var uMobile = document.getElementById("uMobile");
+    var phone_error = document.getElementById("phone_error");
+
+    resetError("uMobile", "phone_error");
+
+    if (uMobile.value.length == 0) {
+        uMobile.style.borderColor = "red";
+        phone_error.innerHTML = "*שדה חובה";
+        return false;
+    }
+
+    if (uMobile.value.length != 7) {
+        uMobile.style.borderColor = "red";
+        phone_error.innerHTML = "*7 ספרות בלבד";
         return false;
     }
     return true;
