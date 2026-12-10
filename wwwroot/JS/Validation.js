@@ -48,8 +48,11 @@ function validate() {
   var fname = fNameOk();
   var lname = lNameOk();
   var email = emailOk();
+  var password = passwordOk();
+  var confirmPassword = confirmPasswordOk();
+  var phone = phoneOk();
 
-  return fname && lname && email;
+  return fname && lname && email && password && confirmPassword && phone;
 }
 
 function ResetError(controlName, errorName) {
@@ -97,6 +100,87 @@ function emailOk() {
     error.innerHTML = "חסר אימייל!";
     input.style.borderColor = "Red";
     return false;
+  }
+
+  return true;
+}
+
+function passwordOk() {
+  var input = document.getElementById("uPass");
+  var error = document.getElementById("password_error");
+
+  ResetError("uPass", "password_error");
+
+  if (input.value.length == 0) {
+    error.innerHTML = "חסרה סיסמה";
+    input.style.borderColor = "Red";
+    return false;
+  }
+
+  if (input.value.length < 6) {
+    error.innerHTML = "לפחות 6 תווים!";
+    input.style.borderColor = "Red";
+    return false;
+  }
+
+  for (var i = 0; i < input.value.length; i++) {
+    var c = input.value[i];
+
+    if (!(c >= "a" && c <= "z") && !(c >= "A" && c <= "Z") && !(c >= "0" && c <= "9")) {
+      error.innerHTML = "אותיות באנגלית וספרות בלבד!";
+      input.style.borderColor = "Red";
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function confirmPasswordOk() {
+  var input = document.getElementById("confirmPassword");
+  var error = document.getElementById("confirmPassword_error");
+
+  ResetError("confirmPassword", "confirmPassword_error");
+
+  if (input.value.length == 0) {
+    error.innerHTML = "חסר אימות סיסמה!";
+    input.style.borderColor = "Red";
+    return false;
+  }
+
+  if (input.value != document.getElementById("uPass").value) {
+    error.innerHTML = "הסיסמאות אינן תואמות!";
+    input.style.borderColor = "Red";
+    return false;
+  }
+
+  return true;
+}
+
+function phoneOk() {
+  var input = document.getElementById("uMobile");
+  var error = document.getElementById("phone_error");
+
+  ResetError("uMobile", "phone_error");
+
+  if (input.value.length == 0) {
+    error.innerHTML = "חסר טלפון!";
+    input.style.borderColor = "Red";
+    return false;
+  }
+
+  if (input.value.length != 7) {
+    error.innerHTML = "חסר ספרות!";
+    input.style.borderColor = "Red";
+    return false;
+  }
+
+  for (var i = 0; i < input.value.length; i++) {
+    if (input.value[i] < "0" || input.value[i] > "9") {
+      error.innerHTML = "ספרות בלבד!";
+      input.style.borderColor = "Red";
+      return false;
+    }
   }
 
   return true;
