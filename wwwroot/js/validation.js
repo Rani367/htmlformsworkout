@@ -86,8 +86,11 @@ function validate() {
     var fName = fNameOK();
     var lName = lNameOK();
     var uEmail = uEmailOK();
+    var uPass = uPassOK();
+    var confirmPass = confirmPassOK();
+    var uMobile = uMobileOK();
 
-    return fName && lName && uEmail;
+    return fName && lName && uEmail && uPass && confirmPass && uMobile;
 }
 
 function resetError(id) {
@@ -133,6 +136,69 @@ function uEmailOK() {
     resetError("uEmail");
     if (uemail.value.length == 0) {
         showError("uEmail", "חסר אימייל!");
+        return false;
+    }
+
+    return true;
+}
+
+function uPassOK() {
+
+    var upass = document.getElementById("uPass");
+
+    resetError("uPass");
+    if (upass.value.length == 0) {
+        showError("uPass", "חסר סיסמא!");
+        return false;
+    }
+
+    if (upass.value.length < 6) {
+        showError("uPass", "סיסמא חייבת להכיל לפחות 6 תווים!");
+        return false;
+    }
+
+    for (var i = 0; i < upass.value.length; i++) {
+        var c = upass.value[i];
+        if (!(c >= 'a' && c <= 'z') && !(c >= 'A' && c <= 'Z') && !(c >= '0' && c <= '9')) {
+            showError("uPass", "סיסמא חייבת להכיל אותיות באנגלית וספרות בלבד!");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function confirmPassOK() {
+
+    var upass = document.getElementById("uPass");
+    var confirmpass = document.getElementById("confirmPassword");
+
+    resetError("confirmPassword");
+    if (confirmpass.value.length == 0) {
+        showError("confirmPassword", "חסר אימות סיסמא!");
+        return false;
+    }
+
+    if (confirmpass.value != upass.value) {
+        showError("confirmPassword", "הסיסמאות לא תואמות!");
+        return false;
+    }
+
+    return true;
+}
+
+function uMobileOK() {
+
+    var umobile = document.getElementById("uMobile");
+
+    resetError("uMobile");
+    if (umobile.value.length == 0) {
+        showError("uMobile", "חסר טלפון!");
+        return false;
+    }
+
+    if (umobile.value.length != 7) {
+        showError("uMobile", "מספר טלפון חייב להכיל 7 ספרות!");
         return false;
     }
 
