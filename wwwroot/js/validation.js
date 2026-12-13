@@ -44,6 +44,43 @@ function buildBDay() {
     }
 }
 
+// כל פעם שמשנים חודש (או שנה) בונים מחדש את רשימת הימים
+function updateDays() {
+    var day = document.getElementById("day");
+    var month = document.getElementById("month");
+    var year = document.getElementById("year");
+    var oldDay = day.value;
+    var numOfDays = 31;
+
+    switch (month.value) {
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            numOfDays = 30;
+            break;
+
+        case '2':
+            if (year.value == "" || isLeapYear(parseInt(year.value))) {
+                numOfDays = 29;
+            }
+            else {
+                numOfDays = 28;
+            }
+            break;
+    }
+
+    day.innerHTML = "<option value=''>יום</option>";
+    for (var i = 1; i <= numOfDays; i++) {
+        day.innerHTML += "<option>" + i + "</option>";
+    }
+
+    // אם היום שנבחר קודם עדיין קיים בחודש - משאירים אותו
+    if (oldDay != "" && parseInt(oldDay) <= numOfDays) {
+        day.value = oldDay;
+    }
+}
+
 function showPassword() {
     var uPass = document.getElementById("uPass");
     var checkbox = document.getElementById("checkboxID");
@@ -63,8 +100,9 @@ function validate() {
     var uPass = upassOK();
     var confirmPass = confirmPassOK();
     var uMobile = mobileOK();
+    var bDate = bDateOK();
 
-    return fName && lName && uEmail && uPass && confirmPass && uMobile;
+    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate;
 }
 
 function resetError(controlName, errorName) {
@@ -182,4 +220,55 @@ function mobileOK() {
         return false;
     }
     return true;
+}
+
+function bDateOK() {
+    var bDate_day = document.getElementById("day");
+    var bDate_month = document.getElementById("month");
+    var bDate_year = document.getElementById("year");
+    var bDay_Error = document.getElementById("day_error");
+
+    resetError("day", "day_error");
+
+    if (bDate_day.value == "" || bDate_month.value == "" || bDate_year.value == "") {
+        bDate_day.style.borderColor = "red";
+        bDay_Error.innerHTML = "*שדה חובה";
+        return false;
+    }
+
+    switch (bDate_month.value) {
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            if (parseInt(bDate_day.value) == 31) {
+                bDate_day.style.borderColor = "red";
+                bDay_Error.innerHTML = "*בחודש זה יש 30 ימים";
+                return false;
+            }
+            break;
+
+        case '2': //שנה מעוברת
+            if (isLeapYear(parseInt(bDate_year.value))) {
+                if (parseInt(bDate_day.value) > 29) {
+                    bDate_day.style.borderColor = "red";
+                    bDay_Error.innerHTML = "*בחודש זה יש 29 ימים";
+                    return false;
+                }
+            }
+            else if (parseInt(bDate_day.value) > 28) {
+                bDate_day.style.borderColor = "red";
+                bDay_Error.innerHTML = "*בחודש זה יש 28 ימים";
+                return false;
+            }
+            break;
+    }
+    return true;
+}
+
+function isLeapYear(uYear) {
+    if (((uYear % 4 == 0) && (uYear % 100 != 0)) || (uYear % 400 == 0)) {
+        return true; //השנה מעוברת
+    }
+    return false;
 }
