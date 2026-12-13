@@ -43,8 +43,8 @@
                             <td align="right"><h3>תאריך לידה:</h3></td>
                             <td>
                                 <select id="day" name="day"></select>
-                                <select id="month" name="month"></select>
-                                <select id="year" name="year"></select>
+                                <select id="month" name="month" onchange="dayInitilize()"></select>
+                                <select id="year" name="year" onchange="dayInitilize()"></select>
                             </td>
                             <td id="day_error" style="color:red"></td>
                         </tr>
