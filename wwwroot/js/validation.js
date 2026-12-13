@@ -46,14 +46,42 @@ function monthInitilize() {
 function dayInitilize() {
 
     var bDay = document.getElementById("day");
+    var bMonth = document.getElementById("month");
+    var bYear = document.getElementById("year");
+
+    var oldDay = bDay.value;
+    var numOfDays = 31;
+
+    switch (bMonth.value) {
+
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            numOfDays = 30;
+            break;
+
+        case '2':
+            if (isLeapYear(parseInt(bYear.value))) {
+                numOfDays = 29;
+            }
+            else {
+                numOfDays = 28;
+            }
+            break;
+    }
 
     bDay.innerHTML = "";
 
-    for (var i = 1; i <= 31; i++) {
+    for (var i = 1; i <= numOfDays; i++) {
         var option = document.createElement("option");
         option.value = i;
         option.text = i;
         bDay.appendChild(option);
+    }
+
+    if (oldDay != "" && parseInt(oldDay) <= numOfDays) {
+        bDay.value = oldDay;
     }
 }
 
@@ -93,8 +121,9 @@ function validate() {
     var uPass = upassOK();
     var confirmPass = confirmPassOK();
     var uMobile = mobileOK();
+    var bDate = bDateOK();
 
-    return fName && lName && uEmail && uPass && confirmPass && uMobile;
+    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate;
 }
 
 function resetError(controlName, errorName) {
@@ -212,4 +241,49 @@ function mobileOK() {
         return false;
     }
     return true;
+}
+
+function bDateOK() {
+    var bDate_day = document.getElementById("day");
+    var bDate_month = document.getElementById("month");
+    var bDate_year = document.getElementById("year");
+    var bDay_Error = document.getElementById("day_error");
+
+    resetError("day", "day_error");
+
+    switch (bDate_month.value) {
+        case '4':
+        case '6':
+        case '9':
+        case '11':
+            if (parseInt(bDate_day.value) == 31) {
+                bDate_day.style.borderColor = "red";
+                bDay_Error.innerHTML = "*בחודש זה יש 30 ימים";
+                return false;
+            }
+            break;
+
+        case '2':
+            if (isLeapYear(parseInt(bDate_year.value))) {
+                if (parseInt(bDate_day.value) > 29) {
+                    bDate_day.style.borderColor = "red";
+                    bDay_Error.innerHTML = "*בחודש זה יש 29 ימים";
+                    return false;
+                }
+            }
+            else if (parseInt(bDate_day.value) > 28) {
+                bDate_day.style.borderColor = "red";
+                bDay_Error.innerHTML = "*בחודש זה יש 28 ימים";
+                return false;
+            }
+            break;
+    }
+    return true;
+}
+
+function isLeapYear(uYear) {
+    if (((uYear % 4 == 0) && (uYear % 100 != 0)) || (uYear % 400 == 0)) {
+        return true;
+    }
+    return false;
 }
