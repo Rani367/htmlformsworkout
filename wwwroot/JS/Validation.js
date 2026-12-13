@@ -4,7 +4,8 @@ function pageInit() {
   mobilePrefInit();
   yearInit();
   monthInit();
-  dayInit();
+  document.getElementById("day").innerHTML = "";
+  updateDays();
 }
 
 function mobilePrefInit() {
@@ -35,12 +36,33 @@ function monthInit() {
   }
 }
 
-function dayInit() {
+function updateDays() {
   var list = document.getElementById("day");
+  var month = document.getElementById("month").value;
+  var year = document.getElementById("year").value;
+  var selected = list.value;
+  var days = 31;
+
+  if (month == "4" || month == "6" || month == "9" || month == "11") {
+    days = 30;
+  }
+
+  if (month == "2") {
+    if (year == "" || isLeapYear(parseInt(year))) {
+      days = 29;
+    } else {
+      days = 28;
+    }
+  }
+
   list.innerHTML = "<option value=''>יום</option>";
 
-  for (var i = 1; i <= 31; i++) {
+  for (var i = 1; i <= days; i++) {
     list.innerHTML += "<option>" + i + "</option>";
+  }
+
+  if (selected <= days) {
+    list.value = selected;
   }
 }
 
@@ -51,8 +73,9 @@ function validate() {
   var password = passwordOk();
   var confirmPassword = confirmPasswordOk();
   var phone = phoneOk();
+  var bDate = bDateOK();
 
-  return fname && lname && email && password && confirmPassword && phone;
+  return fname && lname && email && password && confirmPassword && phone && bDate;
 }
 
 function ResetError(controlName, errorName) {
@@ -184,6 +207,58 @@ function phoneOk() {
   }
 
   return true;
+}
+
+function bDateOK() {
+  var bDate_day = document.getElementById("day");
+  var bDate_month = document.getElementById("month");
+  var bDate_year = document.getElementById("year");
+  var bDate_error = document.getElementById("day_error");
+
+  ResetError("day", "day_error");
+
+  if (bDate_day.value == "" || bDate_month.value == "" || bDate_year.value == "") {
+    bDate_error.innerHTML = "חסר תאריך לידה!";
+    bDate_day.style.borderColor = "Red";
+    return false;
+  }
+
+  switch (bDate_month.value) {
+    case "4":
+    case "6":
+    case "9":
+    case "11":
+      if (parseInt(bDate_day.value) == 31) {
+        bDate_error.innerHTML = "*בחודש זה יש 30 ימים";
+        bDate_day.style.borderColor = "Red";
+        return false;
+      }
+      break;
+
+    case "2":
+      if (isLeapYear(parseInt(bDate_year.value))) {
+        if (parseInt(bDate_day.value) > 29) {
+          bDate_error.innerHTML = "*בחודש זה יש 29 ימים";
+          bDate_day.style.borderColor = "Red";
+          return false;
+        }
+      } else if (parseInt(bDate_day.value) > 28) {
+        bDate_error.innerHTML = "*בחודש זה יש 28 ימים";
+        bDate_day.style.borderColor = "Red";
+        return false;
+      }
+      break;
+  }
+
+  return true;
+}
+
+function isLeapYear(uYear) {
+  if ((uYear % 4 == 0 && uYear % 100 != 0) || uYear % 400 == 0) {
+    return true;
+  }
+
+  return false;
 }
 
 function showPassword() {
