@@ -34,7 +34,7 @@
                         <tr>
                             <td align="right"><h3>טלפון:</h3></td>
                             <td>
-                                <input type="number" name="uMobile" id="uMobile" placeholder="טלפון נייד" />
+                                <input type="number" name="uMobile" id="uMobile" oninput="uMobileOK()" placeholder="טלפון נייד" />
                                 <select id="mPhonePref" name="mPhonePref" style="padding:3px"></select>
                             </td>
                             <td id="uMobile_error" style="color:red"></td>
@@ -73,23 +73,23 @@
                     <table border="1" cellpadding="10" align="right" dir="rtl">
                         <tr>
                             <td align="right"><h3>שם פרטי:</h3></td>
-                            <td><input type="text" name="fName" id="fName" placeholder="שם פרטי" /></td>
+                            <td><input type="text" name="fName" id="fName" oninput="fNameOK()" placeholder="שם פרטי" /></td>
                             <td id="fName_error" style="color:red"></td>
                         </tr>
                         <tr>
                             <td align="right"><h3>שם משפחה:</h3></td>
-                            <td><input type="text" name="lName" id="lName" placeholder="שם משפחה" /></td>
+                            <td><input type="text" name="lName" id="lName" oninput="lNameOK()" placeholder="שם משפחה" /></td>
                             <td id="lName_error" style="color:red"></td>
                         </tr>
                         <tr>
                             <td align="right"><h3>Email:</h3></td>
-                            <td><input type="text" name="uEmail" id="uEmail" placeholder="Email" /></td>
+                            <td><input type="text" name="uEmail" id="uEmail" oninput="uEmailOK()" placeholder="Email" /></td>
                             <td id="uEmail_error" style="color:red"></td>
                         </tr>
                         <tr>
                             <td align="right"><h3>סיסמא:</h3></td>
                             <td>
-                                <input type="password" name="uPass" id="uPass" placeholder="סיסמא" />
+                                <input type="password" name="uPass" id="uPass" oninput="uPassChanged()" placeholder="סיסמא" />
                                 <br />
                                 <input type="checkbox" id="checkboxID" onclick="showPassword()" /> show password
                             </td>
@@ -97,7 +97,7 @@
                         </tr>
                         <tr>
                             <td align="right"><h3>אימות סיסמא:</h3></td>
-                            <td><input type="password" name="confirmPassword" id="confirmPassword" placeholder="אימות סיסמא" /></td>
+                            <td><input type="password" name="confirmPassword" id="confirmPassword" oninput="confirmPassOK()" placeholder="אימות סיסמא" /></td>
                             <td id="confirmPassword_error" style="color:red"></td>
                         </tr>
                     </table>

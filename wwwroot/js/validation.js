@@ -197,6 +197,13 @@ function uPassOK() {
     return true;
 }
 
+function uPassChanged() {
+    uPassOK();
+    if (document.getElementById("confirmPassword").value.length > 0) {
+        confirmPassOK();
+    }
+}
+
 function confirmPassOK() {
 
     var upass = document.getElementById("uPass");
@@ -229,6 +236,13 @@ function uMobileOK() {
     if (umobile.value.length != 7) {
         showError("uMobile", "מספר טלפון חייב להכיל 7 ספרות!");
         return false;
+    }
+
+    for (var i = 0; i < umobile.value.length; i++) {
+        if (umobile.value[i] < '0' || umobile.value[i] > '9') {
+            showError("uMobile", "מספר טלפון חייב להכיל ספרות בלבד!");
+            return false;
+        }
     }
 
     return true;
