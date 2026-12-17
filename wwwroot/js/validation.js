@@ -118,8 +118,9 @@ function validate() {
     var confirmPass = confirmPassOK();
     var uMobile = uMobileOK();
     var bDate = bDateOK();
+    var terms = termsOK();
 
-    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate;
+    return fName && lName && uEmail && uPass && confirmPass && uMobile && bDate && terms;
 }
 
 function resetError(id) {
@@ -281,6 +282,19 @@ function bDateOK() {
                 }
             }
             break;
+    }
+
+    return true;
+}
+
+function termsOK() {
+
+    var terms = document.getElementById("termsID");
+
+    resetError("termsID");
+    if (!terms.checked) {
+        showError("termsID", "חובה לאשר את תנאי השימוש!");
+        return false;
     }
 
     return true;
